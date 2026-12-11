@@ -84,7 +84,7 @@ export default withMermaid(
             { text: 'langchain', link: '/question/langchain' },
           ],
         },
-        { 
+        {
           text: '日志',
           items: [
             { text: '个人感悟', link: '/notes/mind' },
@@ -92,6 +92,7 @@ export default withMermaid(
             { text: 'HLS', link: '/notes/hls' },
             { text: 'LiveKit', link: '/notes/livekit' },
             { text: 'docker', link: '/notes/docker' },
+            { text: 'deploy', link: '/notes/deploy' }
           ],
         },
       ],
@@ -170,10 +171,10 @@ export default withMermaid(
           {
             text: 'Node',
             items: [
-            { text: 'node知识', link: '/node/node' },
-            { text: 'Next.js', link: '/node/next' },
-            { text: 'Lua', link: '/node/lua' },
-          ],
+              { text: 'node知识', link: '/node/node' },
+              { text: 'Next.js', link: '/node/next' },
+              { text: 'Lua', link: '/node/lua' },
+            ],
           },
         ],
         '/notes/': [
@@ -184,7 +185,8 @@ export default withMermaid(
               { text: '组件库相关', link: '/notes/component' },
               { text: 'HLS', link: '/notes/hls' },
               { text: 'LiveKit', link: '/notes/livekit' },
-              {  text:'docker', link: '/notes/docker' },
+              { text: 'docker', link: '/notes/docker' },
+              { text: 'deploy', link: '/notes/deploy' }
             ],
           },
         ],
