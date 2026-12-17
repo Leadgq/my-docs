@@ -45,11 +45,9 @@ COPY --from=build /workspace/apps/web/dist/ /
 - 第四步，拿新的镜像作为api，创建app文件夹， 并且将权限设置为node  把文件拿到api下
   使用node 命令执行server.js
 
-
 - 第五步拿一个空的镜像
 
 直接放静态文件就行了， 因为我们nginx.conf，放在阿里云内置的nginx就行，只限于小项目。
-
 
 如果需要进行集群部署，这种情况就不行了
 
@@ -74,3 +72,88 @@ COPY --from=build /workspace/apps/web/dist/ /
 build: -r 的含义是所有位于pnpm-workspace下的项目都要运行build
 
 dev:web: 挑选 @welcome/shared项目进行build 并且web运行dev
+
+# nest应用Docker部署
+
+## 创建Dockerfile
+
+```bash
+
+# 1. 使用node:22-bookworm-slim作为基础镜像
+FROM node:22-bookworm-slim
+
+# 2. 设置工作目录
+WORKDIR /app
+
+# 3.使用管理工具
+RUN corepack enable && corepack prepare pnpm@10.30.3 --activate
+
+# 4. 复制依赖
+COPY  package.json  pnpm-lock.yaml  ./
+
+# 5. 安装依赖
+
+RUN pnpm install --frozen-lockfile
+
+
+# 6. 复制项目
+
+COPY . .
+
+# 7. 打包
+
+RUN pnpm build
+
+
+# 8.运行
+
+CMD ["node","dist/main.js"]
+```
+
+## 创建.dockerignore
+
+node_modules
+dist
+.git
+.env
+*.log
+
+## 连接你的服务器ssh
+
+``` shell
+ssh -i "$env:USERPROFILE\.ssh\livekit_learning" root@服务器地址
+```
+
+## 查看是否有docker
+
+```shell
+docker version
+docker compose version
+```
+
+## 打包项目(创建压缩包)
+
+```shell
+cd D:\project\learn\nest-docker-lab
+tar --exclude=node_modules --exclude=dist --exclude=.git --exclude=.env --exclude=coverage -czf "$env:TEMP\nest-docker-lab.tar.gz" .
+```
+
+-czf ==> -c -z -f 含义: 归档压缩文件的意思
+
+## 将文件上传服务器（省略）宝塔上传
+
+## 解压项目
+
+```shell
+mkdir /opt/nest-docker-lab
+tar -xzf /tmp/nest-docker-lab.tar.gz -C /opt/nest-docker-lab
+cd /opt/nest-docker-lab
+ls -la
+```
+
+在服务器中创建文件夹， 解压刚才的压缩包， 进入展示，有文件之后
+
+```shell
+docker build -t nest-docker-lab:0.1.0 .
+docker run -d --name nest-lab-api -p 127.0.0.1:3100:3000 nest-docker-lab:0.1.0
+```
