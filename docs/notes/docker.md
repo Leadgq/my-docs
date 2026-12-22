@@ -157,3 +157,50 @@ ls -la
 docker build -t nest-docker-lab:0.1.0 .
 docker run -d --name nest-lab-api -p 127.0.0.1:3100:3000 nest-docker-lab:0.1.0
 ```
+
+上述只有dockerFile，只涉及到如何打包，并不涉及到服务，所以我们添加compose.yaml 来进行容器排布
+
+```yaml
+
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:3101:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+        
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nest_docker_lab
+      MYSQL_USER: lab_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD"
+          mysql -h 127.0.0.1 -u "$$MYSQL_USER"
+          "$$MYSQL_DATABASE" -e "SELECT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  mysql_data:
+```
+
+注意点： 上述的MYSQL_ROOT_PASSWORD这些变量写在.env文件中，但是在docker上传的时候要排查它
+所以我们本地要创建.env.example 文件，将.env中的配置copy一份。
+在上传到服务器上之后，我们手动修改这些变量
+
+```shell
+docker compose -p nest-compose-demo up -d --build
+```
