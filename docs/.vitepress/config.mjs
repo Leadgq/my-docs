@@ -6,7 +6,7 @@ export default withMermaid(
     lang: 'zh-CN',
     title: '我的文档地址',
     description: '在线文档地址',
-    base: '/my-docs/',
+    base: process.env.GITHUB_ACTIONS ? '/my-docs/' : '/',
 
     markdown: {
       lineNumbers: true,
