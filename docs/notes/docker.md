@@ -135,7 +135,7 @@ docker compose version
 
 ```shell
 cd D:\project\learn\nest-docker-lab
-tar --exclude=node_modules --exclude=dist --exclude=.git --exclude=.env --exclude=coverage -czf "$env:TEMP\nest-docker-lab.tar.gz" .
+tar --exclude=nest-docker-lab.tar.gz --exclude=node_modules --exclude=dist --exclude=.git --exclude=.env --exclude=coverage -czf nest-docker-lab.tar.gz .
 ```
 
 -czf ==> -c -z -f 含义: 归档压缩文件的意思
@@ -165,6 +165,10 @@ docker run -d --name nest-lab-api -p 127.0.0.1:3100:3000 nest-docker-lab:0.1.0
 services:
   api:
     build: .
+    command:
+      - sh     // 用shell命令
+      - -c    // 执行的意思
+      - pnpm run db:deploy &&  exec node dist/main.js
     ports:
       - "127.0.0.1:3101:3000"
     depends_on:
