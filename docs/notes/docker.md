@@ -201,6 +201,36 @@ volumes:
 所以我们本地要创建.env.example 文件，将.env中的配置copy一份。
 在上传到服务器上之后，我们手动修改这些变量
 
+```bash
+cd /www/wwwroot/my-project/backend
+cp .env.example .env
+```
+
+根据.env.example 生成 .env文件
+
 ```shell
 docker compose -p nest-compose-demo up -d --build
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `docker compose -p nest-compose-demo build api` | 只构建 API 镜像，现有容器继续运行 |
+| `docker compose -p nest-compose-demo up -d --build` | 先构建镜像，再创建或更新容器，并在后台运行 |
+
+## 备份
+
+```shell
+tar -czf "/tmp/nest-docker-lab-before-prisma-$(date +%Y%m%d-%H%M%S).tar.gz" -C /opt nest-docker-lab
+```
+
+## 配置检查
+
+```shell
+cd /opt/nest-docker-lab && docker compose -p nest-compose-demo config --quiet
+```
+
+## 查看容器状态
+
+```shell
+docker compose  -p nest-compose-demo ps
 ```
