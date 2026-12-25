@@ -166,8 +166,8 @@ services:
   api:
     build: .
     command:
-      - sh     // 用shell命令
-      - -c    // 执行的意思
+      - sh     # 用shell命令
+      - -c    # 执行的意思
       - pnpm run db:deploy &&  exec node dist/main.js
     ports:
       - "127.0.0.1:3101:3000"
